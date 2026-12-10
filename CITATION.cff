@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+title: "Ba-Lipi: A Roman Sindhi benchmark for language models"
+message: "If you use Ba-Lipi in your research, please cite it using the metadata from this file."
+type: software
+authors:
+  - family-names: "Mahar"
+    given-names: "Ali Nawaz"
+version: "0.0.1"
+date-released: "2026-12-10"
+license: Apache-2.0
+repository-code: "https://github.com/alinawazcode/ba-lipi.git"
+# TODO: Add preferred-citation / arXiv URL here once the paper is posted.
+

@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "balipi"
+version = "0.0.1"
+description = "Ba-Lipi: A Roman Sindhi benchmark for language models"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [
+  { name = "Ali Nawaz Maher" },
+]
+keywords = [
+  "Sindhi",
+  "Roman Sindhi",
+  "benchmark",
+  "low-resource",
+  "transliteration",
+  "LLM evaluation",
+]
+dependencies = [
+  "numpy",
+  "pandas",
+]
+
+[project.optional-dependencies]
+models = [
+  "torch",
+  "transformers",
+  "accelerate",
+]
+dev = [
+  "pytest",
+  "ruff",
+]
+
+[project.scripts]
+balipi = "balipi.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/alinawazcode/ba-lipi"
+Repository = "https://github.com/alinawazcode/ba-lipi"
+Issues = "https://github.com/alinawazcode/ba-lipi/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+extend-exclude = ["pilot"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
