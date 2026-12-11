@@ -49,6 +49,6 @@ huggingface_token*
 dakshina_dataset_v1.0*/
 *.tar
 
-# Raw evaluation outputs
-results/raw/
+# Temporary test outputs
+results/test/
 
