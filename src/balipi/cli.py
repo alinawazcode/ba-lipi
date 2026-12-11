@@ -29,6 +29,11 @@ def build_parser():
     a.add_argument("--raw", default="results/raw")
     a.add_argument("--out", default="results")
     a.add_argument("--n-boot", type=int, default=10000)
+
+    c = sub.add_parser("baselines", help="score simple baselines that never read meaning")
+    c.add_argument("--items", default="data/items_v1.json")
+    c.add_argument("--out", default="results")
+    c.add_argument("--n-boot", type=int, default=10000)
     return p
 
 
@@ -86,9 +91,24 @@ def cmd_analyze(args):
     return 0
 
 
+def cmd_baselines(args):
+    from .baselines import markdown_table, summarize
+    from .items import load_items
+
+    summary = summarize(load_items(args.items), n_boot=args.n_boot)
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "baselines.json").write_text(json.dumps(summary, indent=1), encoding="utf-8")
+    text = markdown_table(summary)
+    (out / "baselines.md").write_text(text + "\n", encoding="utf-8")
+    print(text)
+    return 0
+
+
 def main(argv=None):
     args = build_parser().parse_args(argv)
-    handlers = {"build-items": cmd_build_items, "run": cmd_run, "analyze": cmd_analyze}
+    handlers = {"build-items": cmd_build_items, "run": cmd_run,
+                "analyze": cmd_analyze, "baselines": cmd_baselines}
     if args.command is None:
         build_parser().print_help()
         return 2

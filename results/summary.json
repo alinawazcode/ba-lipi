@@ -1,0 +1,200 @@
+{
+ "pmi": {
+  "mean_gap": 0.1013,
+  "mean_gap_ci": [
+   0.08399999999999999,
+   0.11869999999999999
+  ],
+  "variant": "pmi",
+  "n_items": 2000,
+  "models": {
+   "Gemma_4_E4B": {
+    "accuracy_arabic": 0.7275,
+    "accuracy_roman": 0.502,
+    "tokens_arabic": 38.383,
+    "tokens_roman": 35.613,
+    "gap": 0.2255,
+    "ci": [
+     0.198,
+     0.2535
+    ]
+   },
+   "Qwen3-4B": {
+    "accuracy_arabic": 0.532,
+    "accuracy_roman": 0.4425,
+    "tokens_arabic": 53.1135,
+    "tokens_roman": 39.8475,
+    "gap": 0.0895,
+    "ci": [
+     0.0615,
+     0.1175
+    ]
+   },
+   "Qwen3.5-2B": {
+    "accuracy_arabic": 0.526,
+    "accuracy_roman": 0.474,
+    "tokens_arabic": 48.6275,
+    "tokens_roman": 37.744,
+    "gap": 0.052,
+    "ci": [
+     0.022,
+     0.0815
+    ]
+   },
+   "Qwen3.5-4B": {
+    "accuracy_arabic": 0.62,
+    "accuracy_roman": 0.471,
+    "tokens_arabic": 48.6275,
+    "tokens_roman": 37.744,
+    "gap": 0.149,
+    "ci": [
+     0.1205,
+     0.177
+    ]
+   },
+   "Tiny_Aya_Base": {
+    "accuracy_arabic": 0.474,
+    "accuracy_roman": 0.4835,
+    "tokens_arabic": 48.301,
+    "tokens_roman": 35.5645,
+    "gap": -0.0095,
+    "ci": [
+     -0.0365,
+     0.017
+    ]
+   }
+  }
+ },
+ "raw": {
+  "mean_gap": 0.1396,
+  "mean_gap_ci": [
+   0.12069749999999999,
+   0.1584025
+  ],
+  "variant": "raw",
+  "n_items": 2000,
+  "models": {
+   "Gemma_4_E4B": {
+    "accuracy_arabic": 0.6535,
+    "accuracy_roman": 0.351,
+    "tokens_arabic": 38.383,
+    "tokens_roman": 35.613,
+    "gap": 0.3025,
+    "ci": [
+     0.2775,
+     0.328
+    ]
+   },
+   "Qwen3-4B": {
+    "accuracy_arabic": 0.4055,
+    "accuracy_roman": 0.327,
+    "tokens_arabic": 53.1135,
+    "tokens_roman": 39.8475,
+    "gap": 0.0785,
+    "ci": [
+     0.054,
+     0.103
+    ]
+   },
+   "Qwen3.5-2B": {
+    "accuracy_arabic": 0.424,
+    "accuracy_roman": 0.317,
+    "tokens_arabic": 48.6275,
+    "tokens_roman": 37.744,
+    "gap": 0.107,
+    "ci": [
+     0.0825,
+     0.1315
+    ]
+   },
+   "Qwen3.5-4B": {
+    "accuracy_arabic": 0.5305,
+    "accuracy_roman": 0.332,
+    "tokens_arabic": 48.6275,
+    "tokens_roman": 37.744,
+    "gap": 0.1985,
+    "ci": [
+     0.172,
+     0.224
+    ]
+   },
+   "Tiny_Aya_Base": {
+    "accuracy_arabic": 0.341,
+    "accuracy_roman": 0.3295,
+    "tokens_arabic": 48.301,
+    "tokens_roman": 35.5645,
+    "gap": 0.0115,
+    "ci": [
+     -0.011,
+     0.034
+    ]
+   }
+  }
+ },
+ "len": {
+  "mean_gap": 0.1045,
+  "mean_gap_ci": [
+   0.0834,
+   0.1259
+  ],
+  "variant": "len",
+  "n_items": 2000,
+  "models": {
+   "Gemma_4_E4B": {
+    "accuracy_arabic": 0.6485,
+    "accuracy_roman": 0.384,
+    "tokens_arabic": 38.383,
+    "tokens_roman": 35.613,
+    "gap": 0.2645,
+    "ci": [
+     0.237,
+     0.2930124999999998
+    ]
+   },
+   "Qwen3-4B": {
+    "accuracy_arabic": 0.4395,
+    "accuracy_roman": 0.3585,
+    "tokens_arabic": 53.1135,
+    "tokens_roman": 39.8475,
+    "gap": 0.081,
+    "ci": [
+     0.0525,
+     0.11
+    ]
+   },
+   "Qwen3.5-2B": {
+    "accuracy_arabic": 0.422,
+    "accuracy_roman": 0.3645,
+    "tokens_arabic": 48.6275,
+    "tokens_roman": 37.744,
+    "gap": 0.0575,
+    "ci": [
+     0.029,
+     0.086
+    ]
+   },
+   "Qwen3.5-4B": {
+    "accuracy_arabic": 0.509,
+    "accuracy_roman": 0.3755,
+    "tokens_arabic": 48.6275,
+    "tokens_roman": 37.744,
+    "gap": 0.1335,
+    "ci": [
+     0.10498750000000001,
+     0.1625
+    ]
+   },
+   "Tiny_Aya_Base": {
+    "accuracy_arabic": 0.353,
+    "accuracy_roman": 0.367,
+    "tokens_arabic": 48.301,
+    "tokens_roman": 35.5645,
+    "gap": -0.014,
+    "ci": [
+     -0.0415,
+     0.014
+    ]
+   }
+  }
+ }
+}
