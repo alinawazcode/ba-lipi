@@ -15,6 +15,7 @@ scoring:
   sensitivity: ["raw log-likelihood", "length-normalized log-likelihood"]
   guessing_baseline: 0.25
 scripts: [arabic, roman]
+# Default dtype: float16; a model may set dtype: float32 if its scores come out non-finite.
 models:
   - {name: "Qwen3-4B", hf_id: "Qwen/Qwen3-4B", role: pilot continuity}
   - {name: "Qwen3.5-2B", hf_id: TODO, role: size trend}

@@ -16,12 +16,14 @@ Ba-Lipi is in **early development** (Phase 1 of the [project plan](docs/plan.md)
 
 ## Quick start
 
-```bash
-pip install -e .
-balipi --version
-```
+Running the full pipeline requires the `models` extra (`pip install -e ".[models]"`) and a GPU:
 
-The `run` command (`balipi run --model <id>`) is not implemented yet; invoking it currently prints `not implemented yet` and exits with code `2`.
+```bash
+pip install -e ".[models]"
+balipi build-items
+balipi run --model "<name>"
+balipi analyze
+```
 
 ## FAQ
 
