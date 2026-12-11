@@ -42,4 +42,5 @@ Version 1 of the study design was fixed on **2026-12-11** in `configs/experiment
 - Constructed task, not real chat messages
 - Distractors may be easier or harder in one script
 - Results apply only to these models
+- Qwen3-4B is post-trained while the others are base models, so results across models are not strictly like for like.
 

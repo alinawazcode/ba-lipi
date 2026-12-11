@@ -18,10 +18,10 @@ scripts: [arabic, roman]
 # Default dtype: float16; a model may set dtype: float32 if its scores come out non-finite.
 models:
   - {name: "Qwen3-4B", hf_id: "Qwen/Qwen3-4B", role: pilot continuity}
-  - {name: "Qwen3.5-2B", hf_id: TODO, role: size trend}
-  - {name: "Qwen3.5-4B", hf_id: TODO, role: size trend}
-  - {name: "Gemma 4 E4B", hf_id: TODO, role: different family}
-  - {name: "Tiny Aya Base", hf_id: TODO, role: Sindhi not in its language list}
+  - {name: "Qwen3.5-2B", hf_id: "Qwen/Qwen3.5-2B-Base", role: size trend}
+  - {name: "Qwen3.5-4B", hf_id: "Qwen/Qwen3.5-4B-Base", role: size trend}
+  - {name: "Gemma 4 E4B", hf_id: "google/gemma-4-E4B", dtype: bfloat16, role: different family}
+  - {name: "Tiny Aya Base", hf_id: "CohereLabs/tiny-aya-base", role: Sindhi not in its language list}
 prefer_base_checkpoints: true
 statistics:
   primary_comparison: "mean accuracy gap (Perso-Arabic minus Roman) across models"
