@@ -1,0 +1,29 @@
+version: 1
+date_fixed: 2026-12-11
+note: "Fixed before the full run. Changes after this date must be logged in docs/decisions.md."
+data:
+  source: Dakshina Sindhi (sd), romanized.rejoined.tsv
+  n_items: 2000
+  seed: 42
+  choices_per_item: 4
+  distractors: other sentences with word count within 2 of the true sentence
+  exclude_ids_from: pilot/pilot_items.json
+  min_words: 10
+  max_words: 30
+scoring:
+  primary: "ending log-likelihood after the first half minus its log-likelihood without it"
+  sensitivity: ["raw log-likelihood", "length-normalized log-likelihood"]
+  guessing_baseline: 0.25
+scripts: [arabic, roman]
+models:
+  - {name: "Qwen3-4B", hf_id: "Qwen/Qwen3-4B", role: pilot continuity}
+  - {name: "Qwen3.5-2B", hf_id: TODO, role: size trend}
+  - {name: "Qwen3.5-4B", hf_id: TODO, role: size trend}
+  - {name: "Gemma 4 E4B", hf_id: TODO, role: different family}
+  - {name: "Tiny Aya Base", hf_id: TODO, role: Sindhi not in its language list}
+prefer_base_checkpoints: true
+statistics:
+  primary_comparison: "mean accuracy gap (Perso-Arabic minus Roman) across models"
+  interval: "paired bootstrap, 10000 resamples, 95%"
+  exploratory: ["per-model gaps", "per-length-bucket gaps", "token counts per script"]
+human_reference: {n_items: 50, status: TODO}

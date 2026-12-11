@@ -24,10 +24,22 @@ Per-model results are treated as **exploratory**.
 - **Model check:** `Qwen3-4B` scored **54/100** in Perso-Arabic and **50/100** in Roman; this gap is not distinguishable from chance.
 - **Human check:** One human (the author) scored **27/30** on 30 items, which supports that the items are answerable.
 
-## Open items (TODO)
+## Fixed design (v1)
 
-- **TODO:** Final model list
-- **TODO:** Number of items in the final test set (excluding the 100 Phase 0 pilot sentences)
-- **TODO:** Transliterator choice (and error measurement outside the test set)
-- **TODO:** Second human reference
+Version 1 of the study design was fixed on **2026-12-11** in `configs/experiment_v1.yaml` before running the full benchmark. Any changes made after that date must be recorded in `docs/decisions.md`.
+
+- **Data:** 2,000 paired items drawn from Dakshina Sindhi (`sd`, `romanized.rejoined.tsv`) using random seed `42`. Sentences must contain between 10 and 30 words, and all item IDs from `pilot/pilot_items.json` are excluded. Each item has four choices, with three distractors sampled from other sentences whose word count is within 2 of the true sentence.
+- **Scripts:** Perso-Arabic (`arabic`) and Romanized (`roman`).
+- **Scoring:** The primary score is the ending log-likelihood after the first half minus its log-likelihood without the first half, evaluated against a 25% (0.25) guessing baseline. Raw log-likelihood and length-normalized log-likelihood are kept as sensitivity checks.
+- **Models:** Five models (preferring base checkpoints) with Hugging Face IDs marked `TODO` until verified: `Qwen3-4B` (`Qwen/Qwen3-4B`, pilot continuity), `Qwen3.5-2B` (`TODO`, size trend), `Qwen3.5-4B` (`TODO`, size trend), `Gemma 4 E4B` (`TODO`, different family), and `Tiny Aya Base` (`TODO`, Sindhi not in its language list).
+- **Statistics:** The primary comparison is the mean accuracy gap (Perso-Arabic minus Roman) across models with a 95% paired bootstrap confidence interval (10,000 resamples). Exploratory analyses cover per-model gaps, per-length-bucket gaps, and token counts per script.
+- **Human reference:** 50 items (status: `TODO`).
+
+## Threats to validity
+
+- Wikipedia text so models may have seen the Perso-Arabic originals
+- One romanization per sentence
+- Constructed task, not real chat messages
+- Distractors may be easier or harder in one script
+- Results apply only to these models
 
