@@ -7,10 +7,14 @@ Words with digits are left unchanged, and punctuation around a word is kept.
 import json
 import math
 import random
-import re
+import unicodedata
+from collections import Counter
 from pathlib import Path
 
 BASE_MODEL = "google/byt5-small"
+TATWEEL = "\u0640"
+# Perso-Arabic punctuation used in the Dakshina Sindhi text
+PUNCT_MAP = str.maketrans({",": "\u060c", ";": "\u061b", "?": "\u061f"})
 
 
 # ---- word lists --------------------------------------------------------
@@ -42,10 +46,28 @@ def roman_to_native(rows):
 
 # ---- text handling -----------------------------------------------------
 
+SINDHI_SYMBOL_LETTERS = "\u06fd\u06fe"      # the words for "and" and "in" are single symbols
+
+
+def is_punct(ch):
+    """Punctuation, symbols and spaces, but not letters, marks or the two Sindhi symbol words.
+
+    A plain \\W test would also strip these words and any trailing vowel mark.
+    """
+    category = unicodedata.category(ch)
+    return (ch.isspace() or category[0] == "P" or category in ("Sc", "Sm", "Sk")
+            or (category == "So" and ch not in SINDHI_SYMBOL_LETTERS))
+
+
 def split_punct(word):
     """Return (leading punctuation, core, trailing punctuation)."""
-    match = re.match(r"^(\W*)(.*?)(\W*)$", word, re.UNICODE)
-    return match.group(1), match.group(2), match.group(3)
+    start = 0
+    while start < len(word) and is_punct(word[start]):
+        start += 1
+    end = len(word)
+    while end > start and is_punct(word[end - 1]):
+        end -= 1
+    return word[:start], word[start:end], word[end:]
 
 
 def needs_translit(core):
@@ -65,11 +87,20 @@ def roman_cores(items):
     return cores
 
 
+def clean_prediction(text):
+    """Drop tatweel (kashida), which the true text never uses and the model can loop on."""
+    return text.replace(TATWEEL, "")
+
+
 def convert_text(text, table):
     out = []
     for word in text.split(" "):
         lead, core, trail = split_punct(word)
-        out.append(lead + table.get(core, core) + trail if needs_translit(core) else word)
+        if needs_translit(core):
+            out.append(lead.translate(PUNCT_MAP) + table.get(core, core)
+                       + trail.translate(PUNCT_MAP))
+        else:
+            out.append(word)
     return " ".join(out)
 
 
@@ -118,9 +149,13 @@ def quality(items, table, train_romans):
     Split by whether the Roman spelling appears in the training word list.
     Words with digits are skipped.
     """
+    return quality_pairs(aligned_word_pairs(items), table, train_romans)
+
+
+def quality_pairs(word_pairs, table, train_romans):
     groups = {"seen": [0, 0, 0.0], "unseen": [0, 0, 0.0]}
     skipped = 0
-    for roman, native in aligned_word_pairs(items):
+    for roman, native in word_pairs:
         core = split_punct(roman)[1]
         gold = split_punct(native)[1]
         if not needs_translit(core) or not gold:
@@ -140,6 +175,49 @@ def quality(items, table, train_romans):
     return report
 
 
+# ---- frequent words: a lookup from sentences the items do not use -----------
+
+def sentence_word_counts(pairs):
+    """Counter of (lowercased Roman word, native word) over aligned sentence pairs."""
+    counts = Counter()
+    for native, roman in pairs:
+        for n, r in zip(native, roman, strict=True):
+            rc, nc = split_punct(r)[1], split_punct(n)[1]
+            if needs_translit(rc) and nc and not any(ch.isdigit() for ch in nc):
+                counts[(rc.lower(), nc)] += 1
+    return counts
+
+
+def build_lookup(counts, min_count=2):
+    """{Roman word: its most frequent native word}, kept when seen min_count times or more."""
+    best = {}
+    for (roman, native), count in sorted(counts.items(), key=lambda kv: (-kv[1], kv[0][1])):
+        if roman not in best:                 # highest count first; ties go to the smaller word
+            best[roman] = (native, count)
+    return {r: n for r, (n, c) in best.items() if c >= min_count}
+
+
+def combine(model_table, lookup):
+    """Model predictions, overridden by the lookup where it has the word."""
+    return {core: lookup.get(core.lower(), pred) for core, pred in model_table.items()}
+
+
+def split_sentences(pairs, exclude_ids, dev_frac=0.15, seed=0):
+    """Sentences the items do not use, split into (fit, dev). Ids are list positions."""
+    skip = set(exclude_ids)
+    rest = [p for i, p in enumerate(pairs) if i not in skip]
+    order = list(range(len(rest)))
+    random.Random(seed).shuffle(order)
+    cut = int(len(rest) * dev_frac)
+    return [rest[i] for i in order[cut:]], [rest[i] for i in order[:cut]]
+
+
+def word_pairs(pairs):
+    """(roman word, native word) for every word of every aligned sentence pair."""
+    for native, roman in pairs:
+        yield from zip(roman, native, strict=True)
+
+
 # ---- the model ----------------------------------------------------------
 
 def translate_words(model, tok, words, batch_size=256, num_beams=4, max_len=64):
@@ -156,7 +234,7 @@ def translate_words(model, tok, words, batch_size=256, num_beams=4, max_len=64):
             ids = model.generate(**enc, num_beams=num_beams, max_new_tokens=max_len)
         for word, text in zip(chunk, tok.batch_decode(ids, skip_special_tokens=True),
                               strict=True):
-            out[word] = text
+            out[word] = clean_prediction(text)
     return out
 
 

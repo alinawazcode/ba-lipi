@@ -45,6 +45,11 @@ def build_parser():
     x.add_argument("--out", default="data/items_v1_translit.json")
     x.add_argument("--report", default="results/translit_quality.json")
     x.add_argument("--data-dir", default=".")
+    x.add_argument("--config", default="configs/experiment_v1.yaml")
+    x.add_argument("--min-counts", default="1,2,3,5",
+                   help="candidate thresholds for the frequent-word lookup; the best on "
+                        "held-out sentences is used")
+    x.add_argument("--no-lookup", action="store_true", help="use the model alone")
 
     v = sub.add_parser("recovery", help="compare Roman with transliterated Roman")
     v.add_argument("--raw", default="results/raw")
@@ -133,22 +138,64 @@ def cmd_train_translit(args):
 
 
 def cmd_translit_items(args):
-    from .items import download_lexicons, load_items, save_items
+    from .items import download, download_lexicons, load_items, read_pairs, save_items
+    from .models import load_config
     from .translit import (
+        build_lookup,
+        combine,
         load_trained,
+        needs_translit,
         quality,
+        quality_pairs,
         read_lexicon,
         roman_cores,
         save_report,
+        sentence_word_counts,
+        split_punct,
+        split_sentences,
         translate_words,
         transliterate_items,
+        word_pairs,
     )
 
     items = load_items(args.items)
-    train_rows = read_lexicon(download_lexicons(args.data_dir) / "sd.translit.sampled.train.tsv")
+    train_romans = {r for _, r, _ in read_lexicon(
+        download_lexicons(args.data_dir) / "sd.translit.sampled.train.tsv")}
     model, tok = load_trained(args.model)
-    table = translate_words(model, tok, roman_cores(items))
-    report = quality(items, table, {r for _, r, _ in train_rows})
+    cores = set(roman_cores(items))
+    lookup, extra = {}, {}
+
+    if not args.no_lookup:
+        # Sentences the items do not use give word frequencies. The lexicon lists
+        # word types only, so very common words (including one-letter ones) are rare in it.
+        data = load_config(args.config)["data"]
+        pairs = read_pairs(download(args.data_dir), data["min_words"], data["max_words"])
+        fit, dev = split_sentences(pairs, [i["id"] for i in items])
+        dev_words = list(word_pairs(dev))
+        dev_cores = {split_punct(r)[1] for r, _ in dev_words if needs_translit(split_punct(r)[1])}
+        model_table = translate_words(model, tok, cores | dev_cores)
+        fit_counts = sentence_word_counts(fit)
+        options = {"model only": None}
+        for value in (int(v) for v in args.min_counts.split(",")):
+            options[f"lookup, min count {value}"] = value
+        scores = {}
+        for name, value in options.items():
+            table = model_table if value is None else combine(
+                model_table, build_lookup(fit_counts, value))
+            scores[name] = quality_pairs(dev_words, table, train_romans)["all"]["word_accuracy"]
+            print(f"held-out sentences: {name:24s} word accuracy {scores[name]:.1%}")
+        best = max(scores, key=scores.get)
+        value = options[best]
+        extra = {"dev_selection": scores, "chosen": best,
+                 "dev_sentences": len(dev), "fit_sentences": len(fit)}
+        if value is not None:
+            lookup = build_lookup(sentence_word_counts(fit + dev), value)
+            extra["lookup_entries"] = len(lookup)
+        table = combine(model_table, lookup)
+    else:
+        table = translate_words(model, tok, cores)
+
+    report = {**quality(items, table, train_romans), **extra}
     save_items(transliterate_items(items, table), args.out)
     save_report(report, args.report)
     print(json.dumps(report, indent=1))

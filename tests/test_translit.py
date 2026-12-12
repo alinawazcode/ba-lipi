@@ -2,6 +2,9 @@ import pytest
 
 from balipi.translit import (
     aligned_word_pairs,
+    build_lookup,
+    clean_prediction,
+    combine,
     convert_text,
     edit_distance,
     needs_translit,
@@ -9,9 +12,12 @@ from balipi.translit import (
     read_lexicon,
     roman_cores,
     roman_to_native,
+    sentence_word_counts,
     split_punct,
+    split_sentences,
     training_pairs,
     transliterate_items,
+    word_pairs,
 )
 
 ITEM = {
@@ -36,7 +42,7 @@ def test_punctuation_and_digits_are_kept():
     assert split_punct("...") == ("...", "", "")
     assert not needs_translit("1968e") and not needs_translit("")
     assert convert_text("(ab jad 1968e", TABLE) == "(اب جد 1968e"
-    assert convert_text("hoo, tyo.", TABLE) == "هو, ٽيو."
+    assert convert_text("hoo, tyo.", TABLE) == "هو، ٽيو."
 
 
 def test_transliterate_items_adds_a_third_script():
@@ -90,3 +96,53 @@ def test_training_loop_learns_and_saves(tmp_path):
     loaded, loaded_tok = load_trained(tmp_path / "m")
     out = translate_words(loaded, loaded_tok, ["cba", "dcb"], num_beams=1)
     assert set(out) == {"cba", "dcb"} and all(isinstance(v, str) for v in out.values())
+
+
+PAIRS = [(["اب", "جد", "۾"], ["ab", "jad", "men"]),
+         (["اب", "بد", "۾"], ["ab", "bad", "men"]),
+         (["اب", "جد", "۽"], ["Ab", "jad", "aen"]),
+         (["اب", "1968ع"], ["ab", "1968e"])]
+
+
+def test_sentence_counts_and_lookup():
+    counts = sentence_word_counts(PAIRS)
+    assert counts[("ab", "اب")] == 4 and ("1968e", "1968ع") not in counts
+    assert counts[("men", "۾")] == 2
+    lookup = build_lookup(counts, min_count=2)
+    assert lookup == {"ab": "اب", "jad": "جد", "men": "۾"}      # aen, bad seen once
+    assert "aen" in build_lookup(counts, min_count=1)
+
+
+def test_lookup_ties_are_deterministic():
+    counts = {("x", "ب"): 2, ("x", "ا"): 2}
+    assert build_lookup(counts, 1) == {"x": "ا"}
+
+
+def test_combine_prefers_the_lookup_and_ignores_case():
+    model = {"Men": "مين", "kyo": "ڪيو"}
+    assert combine(model, {"men": "۾"}) == {"Men": "۾", "kyo": "ڪيو"}
+
+
+def test_clean_prediction_and_punctuation():
+    assert clean_prediction("ٿـــي") == "ٿي"
+    assert convert_text("ab? jad;", TABLE) == "اب؟ جد؛"
+
+
+def test_split_sentences_excludes_items_and_is_repeatable():
+    pairs = [([str(i)], [str(i)]) for i in range(100)]
+    fit, dev = split_sentences(pairs, exclude_ids=[0, 1, 2], dev_frac=0.2, seed=1)
+    assert len(fit) + len(dev) == 97 and len(dev) == 19
+    used = {p[0][0] for p in fit + dev}
+    assert not used & {"0", "1", "2"} and not {p[0][0] for p in fit} & {p[0][0] for p in dev}
+    assert (fit, dev) == split_sentences(pairs, [0, 1, 2], 0.2, 1)
+
+
+def test_word_pairs():
+    assert list(word_pairs(PAIRS[:1])) == [("ab", "اب"), ("jad", "جد"), ("men", "۾")]
+
+
+def test_split_punct_keeps_sindhi_symbol_words_and_vowel_marks():
+    assert split_punct("۾") == ("", "۾", "")
+    assert split_punct("۽،") == ("", "۽", "،")
+    assert split_punct("لاءِ.") == ("", "لاءِ", ".")          # the kasra stays in the word
+    assert split_punct("\u201cab\u201d,") == ("\u201c", "ab", "\u201d,")
