@@ -25,3 +25,8 @@ Model IDs fixed before the full run. Qwen3.5 uses the -Base checkpoints. Qwen3-4
 ## 2026-12-11 — Full run v1 results and surface-cue baselines
 
 Full run done on 2,000 items. Primary comparison (fixed in advance): mean accuracy gap +10.1 points, 95% CI [+8.4, +11.9], across five models; per-model gaps range from -0.9 to +22.6. Added no-model baselines to measure surface cues. Next: memorization check with new sentences, human reference on 50 items, transliteration test.
+
+
+## 2026-12-12 — Baseline check and ByT5-small transliteration test
+
+Baseline check: a character-trigram overlap baseline scores 44.4% (Perso-Arabic) and 45.1% (Roman) with no model. Model Roman accuracy (44-50%) is close to it. The baselines were defined after seeing model results, so this comparison is exploratory. Added a transliteration test: a ByT5-small model trained on the Dakshina Sindhi word lists converts Roman text word by word; words with digits are left unchanged.

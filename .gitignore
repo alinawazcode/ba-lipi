@@ -52,3 +52,6 @@ dakshina_dataset_v1.0*/
 # Temporary test outputs
 results/test/
 
+
+# Trained transliterator checkpoints
+models/

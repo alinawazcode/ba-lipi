@@ -22,6 +22,8 @@ def build_parser():
     r.add_argument("--config", default="configs/experiment_v1.yaml")
     r.add_argument("--items", default="data/items_v1.json")
     r.add_argument("--out", default="results/raw")
+    r.add_argument("--scripts", default="arabic,roman",
+                   help="comma-separated: arabic, roman, translit")
     r.add_argument("--limit", type=int, default=None, help="use only the first N items")
     r.add_argument("--force", action="store_true", help="overwrite an existing result")
 
@@ -29,6 +31,26 @@ def build_parser():
     a.add_argument("--raw", default="results/raw")
     a.add_argument("--out", default="results")
     a.add_argument("--n-boot", type=int, default=10000)
+
+    t = sub.add_parser("train-translit", help="train the Roman to Perso-Arabic transliterator")
+    t.add_argument("--out", default="models/translit")
+    t.add_argument("--data-dir", default=".")
+    t.add_argument("--epochs", type=int, default=12)
+    t.add_argument("--batch-size", type=int, default=64)
+    t.add_argument("--lr", type=float, default=5e-4)
+
+    x = sub.add_parser("translit-items", help="add a transliterated version to the items")
+    x.add_argument("--items", default="data/items_v1.json")
+    x.add_argument("--model", default="models/translit")
+    x.add_argument("--out", default="data/items_v1_translit.json")
+    x.add_argument("--report", default="results/translit_quality.json")
+    x.add_argument("--data-dir", default=".")
+
+    v = sub.add_parser("recovery", help="compare Roman with transliterated Roman")
+    v.add_argument("--raw", default="results/raw")
+    v.add_argument("--translit", default="results/raw_translit")
+    v.add_argument("--out", default="results")
+    v.add_argument("--n-boot", type=int, default=10000)
 
     c = sub.add_parser("baselines", help="score simple baselines that never read meaning")
     c.add_argument("--items", default="data/items_v1.json")
@@ -47,7 +69,7 @@ def cmd_build_items(args):
 def cmd_run(args):
     import pandas as pd
 
-    from .items import load_items
+    from .items import ALL_SCRIPTS, load_items
     from .models import get_entry, load_config, load_model, safe_name
     from .scoring import run_items
 
@@ -57,10 +79,17 @@ def cmd_run(args):
     if out.exists() and not args.force:
         print(f"{out} exists; use --force to redo it")
         return 0
+    scripts = tuple(x.strip() for x in args.scripts.split(","))
+    if not set(scripts) <= set(ALL_SCRIPTS):
+        raise SystemExit(f"--scripts must be from: {', '.join(ALL_SCRIPTS)}")
     items = load_items(args.items)[:args.limit]
+    missing = [x for x in scripts if x not in items[0]]
+    if missing:
+        raise SystemExit(f"{args.items} has no '{missing[0]}' text. "
+                         "Run translit-items first and pass its output with --items.")
     print(f"Loading {entry['hf_id']}")
     model, tok = load_model(entry)
-    rows = run_items(model, tok, items)
+    rows = run_items(model, tok, items, scripts)
     out.parent.mkdir(parents=True, exist_ok=True)
     pd.DataFrame(rows).to_csv(out, index=False)
     print(f"Wrote {out}")
@@ -91,6 +120,66 @@ def cmd_analyze(args):
     return 0
 
 
+def cmd_train_translit(args):
+    from .items import download_lexicons
+    from .translit import read_lexicon, train
+
+    lex = download_lexicons(args.data_dir)
+    result = train(read_lexicon(lex / "sd.translit.sampled.train.tsv"),
+                   read_lexicon(lex / "sd.translit.sampled.dev.tsv"),
+                   args.out, epochs=args.epochs, batch_size=args.batch_size, lr=args.lr)
+    print(f"Best dev word accuracy {result['best_dev_accuracy']:.1%}; saved to {args.out}")
+    return 0
+
+
+def cmd_translit_items(args):
+    from .items import download_lexicons, load_items, save_items
+    from .translit import (
+        load_trained,
+        quality,
+        read_lexicon,
+        roman_cores,
+        save_report,
+        translate_words,
+        transliterate_items,
+    )
+
+    items = load_items(args.items)
+    train_rows = read_lexicon(download_lexicons(args.data_dir) / "sd.translit.sampled.train.tsv")
+    model, tok = load_trained(args.model)
+    table = translate_words(model, tok, roman_cores(items))
+    report = quality(items, table, {r for _, r, _ in train_rows})
+    save_items(transliterate_items(items, table), args.out)
+    save_report(report, args.report)
+    print(json.dumps(report, indent=1))
+    print(f"Wrote {args.out}")
+    return 0
+
+
+def cmd_recovery(args):
+    import pandas as pd
+
+    from .metrics import recovery_summary, recovery_table
+    from .scoring import VARIANTS
+
+    def read(folder):
+        return {f.stem: pd.read_csv(f) for f in sorted(Path(folder).glob("*.csv"))}
+
+    main_frames, translit_frames = read(args.raw), read(args.translit)
+    if not main_frames or not translit_frames:
+        print("Missing result files; run the models on the translit script first.")
+        return 2
+    summary = {v: recovery_summary(main_frames, translit_frames, v, args.n_boot)
+               for v in VARIANTS}
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "recovery.json").write_text(json.dumps(summary, indent=1), encoding="utf-8")
+    text = "\n\n".join(recovery_table(s) for s in summary.values())
+    (out / "recovery.md").write_text(text + "\n", encoding="utf-8")
+    print(text)
+    return 0
+
+
 def cmd_baselines(args):
     from .baselines import markdown_table, summarize
     from .items import load_items
@@ -108,7 +197,9 @@ def cmd_baselines(args):
 def main(argv=None):
     args = build_parser().parse_args(argv)
     handlers = {"build-items": cmd_build_items, "run": cmd_run,
-                "analyze": cmd_analyze, "baselines": cmd_baselines}
+                "analyze": cmd_analyze, "baselines": cmd_baselines,
+                "train-translit": cmd_train_translit,
+                "translit-items": cmd_translit_items, "recovery": cmd_recovery}
     if args.command is None:
         build_parser().print_help()
         return 2

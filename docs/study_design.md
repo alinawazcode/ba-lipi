@@ -43,4 +43,5 @@ Version 1 of the study design was fixed on **2026-12-11** in `configs/experiment
 - Distractors may be easier or harder in one script
 - Results apply only to these models
 - Qwen3-4B is post-trained while the others are base models, so results across models are not strictly like for like.
+- The baselines were chosen after seeing model results. The transliterator is trained on word lists from the same source as the test sentences, so word-level accuracy may be higher than on other text.
 

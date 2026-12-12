@@ -69,13 +69,12 @@ def predict(model, tok, start, options):
     return combine(with_start, without)
 
 
-def run_items(model, tok, items, progress=200):
-    """Score every item in both scripts. Returns one row per item."""
-    from .items import SCRIPTS
+def run_items(model, tok, items, scripts=("arabic", "roman"), progress=200):
+    """Score every item in the given scripts. Returns one row per item."""
     rows = []
     for n, item in enumerate(items, 1):
         row = {"id": item["id"], "answer": item["answer"]}
-        for name in SCRIPTS:
+        for name in scripts:
             part = item[name]
             for variant, pick in predict(model, tok, part["start"], part["options"]).items():
                 row[f"pred_{name}_{variant}"] = pick

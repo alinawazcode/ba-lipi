@@ -11,20 +11,33 @@ from pathlib import Path
 URL = "https://storage.googleapis.com/gresearch/dakshina/dakshina_dataset_v1.0.tar"
 TSV = Path("dakshina_dataset_v1.0/sd/romanized/sd.romanized.rejoined.tsv")
 SCRIPTS = ("arabic", "roman")
+ALL_SCRIPTS = ("arabic", "roman", "translit")
+LEXICONS = Path("dakshina_dataset_v1.0/sd/lexicons")
+
+
+def _extract(dest, folder):
+    dest.mkdir(parents=True, exist_ok=True)
+    print("Downloading Dakshina (large archive; only Sindhi files are kept)...")
+    subprocess.run(
+        f"set -o pipefail; wget -qO- {URL} | tar -x -C '{dest}' "
+        f"--wildcards 'dakshina_dataset_v1.0/sd/{folder}/*'",
+        shell=True, check=True, executable="/bin/bash")
 
 
 def download(dest="."):
     """Fetch Dakshina and keep only the Sindhi romanized files."""
     dest = Path(dest)
-    if (dest / TSV).exists():
-        return dest / TSV
-    dest.mkdir(parents=True, exist_ok=True)
-    print("Downloading Dakshina (large archive; only Sindhi files are kept)...")
-    subprocess.run(
-        f"set -o pipefail; wget -qO- {URL} | tar -x -C '{dest}' "
-        "--wildcards 'dakshina_dataset_v1.0/sd/romanized/*'",
-        shell=True, check=True, executable="/bin/bash")
+    if not (dest / TSV).exists():
+        _extract(dest, "romanized")
     return dest / TSV
+
+
+def download_lexicons(dest="."):
+    """Fetch the Sindhi word lists (native word, romanization, count)."""
+    dest = Path(dest)
+    if not (dest / LEXICONS / "sd.translit.sampled.train.tsv").exists():
+        _extract(dest, "lexicons")
+    return dest / LEXICONS
 
 
 def read_pairs(tsv_path, min_words=10, max_words=30):
