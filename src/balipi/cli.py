@@ -67,6 +67,25 @@ def build_parser():
     d.add_argument("--groups", type=int, default=4)
     d.add_argument("--n-boot", type=int, default=10000)
 
+    f = sub.add_parser("fresh-items", help="build items from Sindhi Wikipedia articles "
+                                           "created after the models were released")
+    f.add_argument("--since", default="2026-07-01", help="first revision on or after this date")
+    f.add_argument("--n", type=int, default=300)
+    f.add_argument("--seed", type=int, default=42)
+    f.add_argument("--config", default="configs/experiment_v1.yaml")
+    f.add_argument("--data-dir", default=".")
+    f.add_argument("--out", default="data/fresh_v1.json")
+    f.add_argument("--sources", default="data/fresh_v1_sources.json")
+
+    g = sub.add_parser("fresh-compare", help="compare accuracy on fresh and main items")
+    g.add_argument("--main", default="results/raw")
+    g.add_argument("--fresh", default="results/raw_fresh")
+    g.add_argument("--items", default="data/items_v1.json")
+    g.add_argument("--fresh-items", default="data/fresh_v1.json")
+    g.add_argument("--out", default="results")
+    g.add_argument("--variant", default="pmi")
+    g.add_argument("--n-boot", type=int, default=10000)
+
     c = sub.add_parser("baselines", help="score simple baselines that never read meaning")
     c.add_argument("--items", default="data/items_v1.json")
     c.add_argument("--out", default="results")
@@ -269,6 +288,59 @@ def cmd_diagnose(args):
     return 0
 
 
+def cmd_fresh_items(args):
+    from .fresh import (
+        article_texts,
+        build_fresh,
+        collect_sentences,
+        new_articles,
+        save_json,
+        sources_table,
+    )
+    from .items import TSV, download, save_items
+    from .models import load_config
+
+    data = load_config(args.config)["data"]
+    download(args.data_dir)
+    dakshina = {line.split("\t")[0] for line in
+                (Path(args.data_dir) / TSV).read_text(encoding="utf-8").splitlines()}
+    articles = new_articles(args.since)
+    print(f"{len(articles)} articles created since {args.since}")
+    texts = article_texts([a["pageid"] for a in articles])
+    pool = collect_sentences(articles, texts, exclude=dakshina,
+                             min_words=data["min_words"], max_words=data["max_words"],
+                             seed=args.seed)
+    print(f"{len(texts)} articles with text, {len(pool)} usable sentences")
+    if len(pool) < args.n + 50:
+        print(f"Too few sentences for {args.n} items. Use an earlier --since date or a smaller "
+              "--n; below about 150 items the comparison is too weak to be useful.")
+        return 2
+    items = build_fresh(pool, args.n, args.seed)
+    save_items(items, args.out)
+    save_json(sources_table(pool, args.since), args.sources)
+    print(f"Wrote {len(items)} items to {args.out} and the page list to {args.sources}")
+    return 0
+
+
+def cmd_fresh_compare(args):
+    from .diagnostics import read_frames
+    from .fresh import compare_fresh, fresh_table, save_json
+    from .items import load_items
+
+    main_frames, fresh_frames = read_frames(args.main), read_frames(args.fresh)
+    if not main_frames or not fresh_frames:
+        print("Missing result files; run the models on the fresh items first.")
+        return 2
+    summary = compare_fresh(main_frames, fresh_frames, load_items(args.items),
+                            load_items(args.fresh_items), args.variant, args.n_boot)
+    out = Path(args.out)
+    save_json(summary, out / "fresh_check.json")
+    text = fresh_table(summary)
+    (out / "fresh_check.md").write_text(text + "\n", encoding="utf-8")
+    print(text)
+    return 0
+
+
 def cmd_baselines(args):
     from .baselines import markdown_table, summarize
     from .items import load_items
@@ -287,6 +359,7 @@ def main(argv=None):
     args = build_parser().parse_args(argv)
     handlers = {"build-items": cmd_build_items, "run": cmd_run,
                 "analyze": cmd_analyze, "baselines": cmd_baselines, "diagnose": cmd_diagnose,
+                "fresh-items": cmd_fresh_items, "fresh-compare": cmd_fresh_compare,
                 "train-translit": cmd_train_translit,
                 "translit-items": cmd_translit_items, "recovery": cmd_recovery}
     if args.command is None:
