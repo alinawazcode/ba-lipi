@@ -1,0 +1,159 @@
+{
+ "variant": "pmi",
+ "n_items": 2000,
+ "scripts": {
+  "arabic": {
+   "baseline": "char_trigrams",
+   "baseline_accuracy": 0.444,
+   "mean_difference": 0.1319,
+   "mean_difference_ci": [
+    0.10869749999999999,
+    0.15510249999999998
+   ],
+   "models": {
+    "Gemma_4_E4B": {
+     "accuracy": 0.7275,
+     "difference": 0.2835,
+     "ci": [
+      0.255,
+      0.311
+     ]
+    },
+    "Qwen3-4B": {
+     "accuracy": 0.532,
+     "difference": 0.088,
+     "ci": [
+      0.059,
+      0.117
+     ]
+    },
+    "Qwen3.5-2B": {
+     "accuracy": 0.526,
+     "difference": 0.082,
+     "ci": [
+      0.0535,
+      0.111
+     ]
+    },
+    "Qwen3.5-4B": {
+     "accuracy": 0.62,
+     "difference": 0.176,
+     "ci": [
+      0.1475,
+      0.204
+     ]
+    },
+    "Tiny_Aya_Base": {
+     "accuracy": 0.474,
+     "difference": 0.03,
+     "ci": [
+      0.0035,
+      0.0565
+     ]
+    }
+   }
+  },
+  "roman": {
+   "baseline": "char_trigrams",
+   "baseline_accuracy": 0.4515,
+   "mean_difference": 0.0231,
+   "mean_difference_ci": [
+    0.0021,
+    0.04429999999999999
+   ],
+   "models": {
+    "Gemma_4_E4B": {
+     "accuracy": 0.502,
+     "difference": 0.0505,
+     "ci": [
+      0.0245,
+      0.07651249999999982
+     ]
+    },
+    "Qwen3-4B": {
+     "accuracy": 0.4425,
+     "difference": -0.009,
+     "ci": [
+      -0.0355,
+      0.0175
+     ]
+    },
+    "Qwen3.5-2B": {
+     "accuracy": 0.474,
+     "difference": 0.0225,
+     "ci": [
+      -0.003,
+      0.0475
+     ]
+    },
+    "Qwen3.5-4B": {
+     "accuracy": 0.471,
+     "difference": 0.0195,
+     "ci": [
+      -0.007,
+      0.046
+     ]
+    },
+    "Tiny_Aya_Base": {
+     "accuracy": 0.4835,
+     "difference": 0.032,
+     "ci": [
+      0.0055,
+      0.059
+     ]
+    }
+   }
+  },
+  "translit": {
+   "baseline": "char_trigrams",
+   "baseline_accuracy": 0.43,
+   "mean_difference": 0.1023,
+   "mean_difference_ci": [
+    0.07899749999999998,
+    0.1256
+   ],
+   "models": {
+    "Gemma_4_E4B": {
+     "accuracy": 0.659,
+     "difference": 0.229,
+     "ci": [
+      0.2005,
+      0.258
+     ]
+    },
+    "Qwen3-4B": {
+     "accuracy": 0.481,
+     "difference": 0.051,
+     "ci": [
+      0.022,
+      0.08
+     ]
+    },
+    "Qwen3.5-2B": {
+     "accuracy": 0.494,
+     "difference": 0.064,
+     "ci": [
+      0.0355,
+      0.0925
+     ]
+    },
+    "Qwen3.5-4B": {
+     "accuracy": 0.5725,
+     "difference": 0.1425,
+     "ci": [
+      0.1135,
+      0.1715
+     ]
+    },
+    "Tiny_Aya_Base": {
+     "accuracy": 0.455,
+     "difference": 0.025,
+     "ci": [
+      -0.0015,
+      0.0515
+     ]
+    }
+   }
+  }
+ }
+}

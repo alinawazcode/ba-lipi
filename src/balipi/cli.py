@@ -57,6 +57,16 @@ def build_parser():
     v.add_argument("--out", default="results")
     v.add_argument("--n-boot", type=int, default=10000)
 
+    d = sub.add_parser("diagnose", help="dose-response by transliteration quality, "
+                                        "and comparison with the strongest baseline")
+    d.add_argument("--items", default="data/items_v1_translit.json")
+    d.add_argument("--raw", default="results/raw")
+    d.add_argument("--translit", default="results/raw_translit")
+    d.add_argument("--out", default="results")
+    d.add_argument("--variant", default="pmi")
+    d.add_argument("--groups", type=int, default=4)
+    d.add_argument("--n-boot", type=int, default=10000)
+
     c = sub.add_parser("baselines", help="score simple baselines that never read meaning")
     c.add_argument("--items", default="data/items_v1.json")
     c.add_argument("--out", default="results")
@@ -227,6 +237,38 @@ def cmd_recovery(args):
     return 0
 
 
+def cmd_diagnose(args):
+    from .diagnostics import (
+        dose_response,
+        dose_response_table,
+        read_frames,
+        versus_baseline,
+        versus_baseline_table,
+    )
+    from .items import load_items
+
+    items = load_items(args.items)
+    if not items or "translit" not in items[0]:
+        print("The item file has no transliterated text; run translit-items first.")
+        return 2
+    main_frames, translit_frames = read_frames(args.raw), read_frames(args.translit)
+    if not main_frames or not translit_frames:
+        print("Missing result files; run the models first.")
+        return 2
+    dose = dose_response(items, main_frames, translit_frames, args.variant,
+                         args.groups, args.n_boot)
+    base = versus_baseline(items, main_frames, translit_frames, args.variant, args.n_boot)
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "dose_response.json").write_text(json.dumps(dose, indent=1), encoding="utf-8")
+    (out / "vs_baseline.json").write_text(json.dumps(base, indent=1), encoding="utf-8")
+    dose_text, base_text = dose_response_table(dose), versus_baseline_table(base)
+    (out / "dose_response.md").write_text(dose_text + "\n", encoding="utf-8")
+    (out / "vs_baseline.md").write_text(base_text + "\n", encoding="utf-8")
+    print(dose_text + "\n\n" + base_text)
+    return 0
+
+
 def cmd_baselines(args):
     from .baselines import markdown_table, summarize
     from .items import load_items
@@ -244,7 +286,7 @@ def cmd_baselines(args):
 def main(argv=None):
     args = build_parser().parse_args(argv)
     handlers = {"build-items": cmd_build_items, "run": cmd_run,
-                "analyze": cmd_analyze, "baselines": cmd_baselines,
+                "analyze": cmd_analyze, "baselines": cmd_baselines, "diagnose": cmd_diagnose,
                 "train-translit": cmd_train_translit,
                 "translit-items": cmd_translit_items, "recovery": cmd_recovery}
     if args.command is None:

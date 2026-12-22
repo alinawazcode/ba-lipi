@@ -1,0 +1,124 @@
+{
+ "variant": "pmi",
+ "n_items": 2000,
+ "groups": [
+  {
+   "group": 1,
+   "items": 500,
+   "word_accuracy_min": 0.5,
+   "word_accuracy_mean": 0.7629190655765565,
+   "word_accuracy_max": 0.8285714285714286,
+   "accuracy_arabic": 0.588,
+   "accuracy_roman": 0.4992,
+   "accuracy_translit": 0.5176,
+   "mean_recovery": 0.0184,
+   "mean_recovery_ci": [
+    -0.015599999999999998,
+    0.052000000000000005
+   ],
+   "mean_remaining_gap": 0.0704,
+   "mean_remaining_gap_ci": [
+    0.048400000000000006,
+    0.09280000000000001
+   ],
+   "per_model_remaining_gap": {
+    "Gemma_4_E4B": 0.104,
+    "Qwen3-4B": 0.086,
+    "Qwen3.5-2B": 0.056,
+    "Qwen3.5-4B": 0.068,
+    "Tiny_Aya_Base": 0.038
+   }
+  },
+  {
+   "group": 2,
+   "items": 500,
+   "word_accuracy_min": 0.8292682926829268,
+   "word_accuracy_mean": 0.8622124909373208,
+   "word_accuracy_max": 0.8888888888888888,
+   "accuracy_arabic": 0.5772,
+   "accuracy_roman": 0.49,
+   "accuracy_translit": 0.5236,
+   "mean_recovery": 0.0336,
+   "mean_recovery_ci": [
+    -0.0016000000000000014,
+    0.06999999999999999
+   ],
+   "mean_remaining_gap": 0.0536,
+   "mean_remaining_gap_ci": [
+    0.036,
+    0.072
+   ],
+   "per_model_remaining_gap": {
+    "Gemma_4_E4B": 0.084,
+    "Qwen3-4B": 0.058,
+    "Qwen3.5-2B": 0.044,
+    "Qwen3.5-4B": 0.068,
+    "Tiny_Aya_Base": 0.014
+   }
+  },
+  {
+   "group": 3,
+   "items": 500,
+   "word_accuracy_min": 0.8888888888888888,
+   "word_accuracy_mean": 0.9100943265012277,
+   "word_accuracy_max": 0.9310344827586207,
+   "accuracy_arabic": 0.56,
+   "accuracy_roman": 0.4516,
+   "accuracy_translit": 0.5264,
+   "mean_recovery": 0.0748,
+   "mean_recovery_ci": [
+    0.0392,
+    0.11039999999999997
+   ],
+   "mean_remaining_gap": 0.0336,
+   "mean_remaining_gap_ci": [
+    0.016400000000000005,
+    0.0508
+   ],
+   "per_model_remaining_gap": {
+    "Gemma_4_E4B": 0.048,
+    "Qwen3-4B": 0.03,
+    "Qwen3.5-2B": 0.022,
+    "Qwen3.5-4B": 0.038,
+    "Tiny_Aya_Base": 0.03
+   }
+  },
+  {
+   "group": 4,
+   "items": 500,
+   "word_accuracy_min": 0.9310344827586207,
+   "word_accuracy_mean": 0.9595012714902712,
+   "word_accuracy_max": 1.0,
+   "accuracy_arabic": 0.5784,
+   "accuracy_roman": 0.4576,
+   "accuracy_translit": 0.5616,
+   "mean_recovery": 0.104,
+   "mean_recovery_ci": [
+    0.068,
+    0.1404
+   ],
+   "mean_remaining_gap": 0.0168,
+   "mean_remaining_gap_ci": [
+    0.0012000000000000001,
+    0.0324
+   ],
+   "per_model_remaining_gap": {
+    "Gemma_4_E4B": 0.038,
+    "Qwen3-4B": 0.03,
+    "Qwen3.5-2B": 0.006,
+    "Qwen3.5-4B": 0.016,
+    "Tiny_Aya_Base": -0.006
+   }
+  }
+ ],
+ "remaining_gap_per_10_points": -0.02701876439339831,
+ "remaining_gap_per_10_points_ci": [
+  -0.04089226182511758,
+  -0.013707760335147413
+ ],
+ "recovery_per_10_points": 0.04242351786355372,
+ "recovery_per_10_points_ci": [
+  0.021344668965916417,
+  0.06362512024542488
+ ]
+}
