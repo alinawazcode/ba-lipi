@@ -6,6 +6,7 @@ import pytest
 
 from balipi.cli import main
 from balipi.fresh import (
+    article_texts,
     build_fresh,
     collect_sentences,
     compare_fresh,
@@ -118,3 +119,17 @@ def test_compare_and_command(tmp_path):
                  "--fresh-items", str(tmp_path / "fresh.json"), "--out", str(tmp_path / "out"),
                  "--n-boot", "100"])
     assert code == 0 and (tmp_path / "out" / "fresh_check.json").exists()
+
+
+def test_article_texts_batches_only_for_introductions():
+    calls = []
+
+    def fake(params):
+        calls.append(params)
+        ids = [int(p) for p in params["pageids"].split("|")]
+        return {"query": {"pages": [{"pageid": i, "extract": f"text {i}"} for i in ids]}}
+    got = article_texts(list(range(45)), get=fake, pause=0)
+    assert len(got) == 45 and len(calls) == 3 and all(c["exintro"] == 1 for c in calls)
+    calls.clear()
+    got = article_texts([1, 2, 3], get=fake, pause=0, intro=False)
+    assert len(got) == 3 and len(calls) == 3 and all("exintro" not in c for c in calls)

@@ -10,6 +10,9 @@ fresh items with accuracy on the main items, and the margin over the strongest n
 on each set. The baseline margin matters because the two sets differ in style, so surface cues
 may be easier or harder in one of them.
 
+**Text used.** By default the introduction of each article (the service returns several pages
+per request only for introductions). `--full-text` reads whole articles, one request each.
+
 **Reading it.** Memorization predicts lower accuracy and a smaller margin on the fresh items.
 With about 300 fresh items, each model's interval is about plus or minus 5 points, so the check can
 rule out a large effect but not a small one. It cannot rule out knowledge of the same topics

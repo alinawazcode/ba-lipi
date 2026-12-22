@@ -65,17 +65,28 @@ def new_articles(since, get=api_get, pause=0.2, max_pages=None):
     return sorted(found.values(), key=lambda p: p["pageid"])
 
 
-def article_texts(pageids, get=api_get, pause=0.2):
-    """{pageid: plain text} using the TextExtracts service, 20 pages per request."""
+def article_texts(pageids, get=api_get, pause=0.2, intro=True, progress=0):
+    """{pageid: plain text} using the TextExtracts service.
+
+    The service returns several pages per request only for the introduction, so
+    intro=True asks for 20 pages at a time. Full text (intro=False) takes one
+    request per page.
+    """
+    size = 20 if intro else 1
     texts = {}
-    for i in range(0, len(pageids), 20):
-        chunk = pageids[i:i + 20]
-        data = get({"action": "query", "prop": "extracts", "explaintext": 1,
-                    "exsectionformat": "plain", "exlimit": "max",
-                    "pageids": "|".join(str(p) for p in chunk)})
+    for n, i in enumerate(range(0, len(pageids), size), 1):
+        chunk = pageids[i:i + size]
+        params = {"action": "query", "prop": "extracts", "explaintext": 1,
+                  "exsectionformat": "plain", "exlimit": "max",
+                  "pageids": "|".join(str(p) for p in chunk)}
+        if intro:
+            params["exintro"] = 1
+        data = get(params)
         for page in data.get("query", {}).get("pages", []):
             if page.get("extract"):
                 texts[page["pageid"]] = page["extract"]
+        if progress and n % progress == 0:
+            print(f"  {i + len(chunk)}/{len(pageids)} articles read")
         time.sleep(pause)
     return texts
 

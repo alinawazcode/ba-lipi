@@ -70,6 +70,9 @@ def build_parser():
     f = sub.add_parser("fresh-items", help="build items from Sindhi Wikipedia articles "
                                            "created after the models were released")
     f.add_argument("--since", default="2026-07-01", help="first revision on or after this date")
+    f.add_argument("--full-text", action="store_true",
+                   help="read whole articles, one request each (slow); the default reads "
+                        "the introductions, 20 articles per request")
     f.add_argument("--n", type=int, default=300)
     f.add_argument("--seed", type=int, default=42)
     f.add_argument("--config", default="configs/experiment_v1.yaml")
@@ -306,7 +309,8 @@ def cmd_fresh_items(args):
                 (Path(args.data_dir) / TSV).read_text(encoding="utf-8").splitlines()}
     articles = new_articles(args.since)
     print(f"{len(articles)} articles created since {args.since}")
-    texts = article_texts([a["pageid"] for a in articles])
+    texts = article_texts([a["pageid"] for a in articles], intro=not args.full_text,
+                          progress=100)
     pool = collect_sentences(articles, texts, exclude=dakshina,
                              min_words=data["min_words"], max_words=data["max_words"],
                              seed=args.seed)
