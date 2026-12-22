@@ -1,0 +1,29 @@
+{
+ "skipped_words": 1319,
+ "seen": {
+  "words": 43136,
+  "word_accuracy": 0.9043722181008902,
+  "char_error_rate": 0.06371826578208749
+ },
+ "unseen": {
+  "words": 44080,
+  "word_accuracy": 0.839519056261343,
+  "char_error_rate": 0.09074808886792789
+ },
+ "all": {
+  "words": 87216,
+  "word_accuracy": 0.8715946615299945,
+  "char_error_rate": 0.07737945870109139
+ },
+ "dev_selection": {
+  "model only": 0.506955329153605,
+  "lookup, min count 1": 0.8247452978056427,
+  "lookup, min count 2": 0.799373040752351,
+  "lookup, min count 3": 0.7814459247648903,
+  "lookup, min count 5": 0.7605799373040752
+ },
+ "chosen": "lookup, min count 1",
+ "dev_sentences": 584,
+ "fit_sentences": 3315,
+ "lookup_entries": 16686
+}

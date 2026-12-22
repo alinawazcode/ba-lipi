@@ -1,0 +1,290 @@
+{
+ "pmi": {
+  "variant": "pmi",
+  "n_items": 2000,
+  "mean_recovery": 0.0577,
+  "mean_recovery_ci": [
+   0.0398975,
+   0.0752
+  ],
+  "mean_remaining_gap": 0.0436,
+  "mean_remaining_gap_ci": [
+   0.0345,
+   0.052700000000000004
+  ],
+  "models": {
+   "Gemma_4_E4B": {
+    "accuracy_arabic": 0.7275,
+    "accuracy_roman": 0.502,
+    "accuracy_translit": 0.659,
+    "recovery": 0.157,
+    "recovery_ci": [
+     0.1284875,
+     0.186
+    ],
+    "remaining_gap": 0.0685,
+    "remaining_gap_ci": [
+     0.052,
+     0.085
+    ],
+    "share_of_gap_recovered": 0.696230598669623
+   },
+   "Qwen3-4B": {
+    "accuracy_arabic": 0.532,
+    "accuracy_roman": 0.4425,
+    "accuracy_translit": 0.481,
+    "recovery": 0.0385,
+    "recovery_ci": [
+     0.0095,
+     0.067
+    ],
+    "remaining_gap": 0.051,
+    "remaining_gap_ci": [
+     0.0335,
+     0.0685
+    ],
+    "share_of_gap_recovered": 0.430167597765363
+   },
+   "Qwen3.5-2B": {
+    "accuracy_arabic": 0.526,
+    "accuracy_roman": 0.474,
+    "accuracy_translit": 0.494,
+    "recovery": 0.02,
+    "recovery_ci": [
+     -0.0085,
+     0.0485
+    ],
+    "remaining_gap": 0.032,
+    "remaining_gap_ci": [
+     0.015,
+     0.05
+    ],
+    "share_of_gap_recovered": 0.3846153846153843
+   },
+   "Qwen3.5-4B": {
+    "accuracy_arabic": 0.62,
+    "accuracy_roman": 0.471,
+    "accuracy_translit": 0.5725,
+    "recovery": 0.1015,
+    "recovery_ci": [
+     0.072,
+     0.131
+    ],
+    "remaining_gap": 0.0475,
+    "remaining_gap_ci": [
+     0.0305,
+     0.0645
+    ],
+    "share_of_gap_recovered": 0.6812080536912751
+   },
+   "Tiny_Aya_Base": {
+    "accuracy_arabic": 0.474,
+    "accuracy_roman": 0.4835,
+    "accuracy_translit": 0.455,
+    "recovery": -0.0285,
+    "recovery_ci": [
+     -0.056,
+     -0.0015
+    ],
+    "remaining_gap": 0.019,
+    "remaining_gap_ci": [
+     0.002,
+     0.0365
+    ],
+    "share_of_gap_recovered": null
+   }
+  }
+ },
+ "raw": {
+  "variant": "raw",
+  "n_items": 2000,
+  "mean_recovery": 0.063,
+  "mean_recovery_ci": [
+   0.0441975,
+   0.08130000000000001
+  ],
+  "mean_remaining_gap": 0.0766,
+  "mean_remaining_gap_ci": [
+   0.06570000000000001,
+   0.0871
+  ],
+  "models": {
+   "Gemma_4_E4B": {
+    "accuracy_arabic": 0.6535,
+    "accuracy_roman": 0.351,
+    "accuracy_translit": 0.491,
+    "recovery": 0.14,
+    "recovery_ci": [
+     0.114,
+     0.166
+    ],
+    "remaining_gap": 0.1625,
+    "remaining_gap_ci": [
+     0.144,
+     0.181
+    ],
+    "share_of_gap_recovered": 0.46280991735537197
+   },
+   "Qwen3-4B": {
+    "accuracy_arabic": 0.4055,
+    "accuracy_roman": 0.327,
+    "accuracy_translit": 0.361,
+    "recovery": 0.034,
+    "recovery_ci": [
+     0.0105,
+     0.058
+    ],
+    "remaining_gap": 0.0445,
+    "remaining_gap_ci": [
+     0.029,
+     0.06
+    ],
+    "share_of_gap_recovered": 0.4331210191082802
+   },
+   "Qwen3.5-2B": {
+    "accuracy_arabic": 0.424,
+    "accuracy_roman": 0.317,
+    "accuracy_translit": 0.3635,
+    "recovery": 0.0465,
+    "recovery_ci": [
+     0.0225,
+     0.0705
+    ],
+    "remaining_gap": 0.0605,
+    "remaining_gap_ci": [
+     0.0445,
+     0.0765
+    ],
+    "share_of_gap_recovered": 0.4345794392523365
+   },
+   "Qwen3.5-4B": {
+    "accuracy_arabic": 0.5305,
+    "accuracy_roman": 0.332,
+    "accuracy_translit": 0.434,
+    "recovery": 0.102,
+    "recovery_ci": [
+     0.0765,
+     0.127
+    ],
+    "remaining_gap": 0.0965,
+    "remaining_gap_ci": [
+     0.0795,
+     0.1145
+    ],
+    "share_of_gap_recovered": 0.513853904282116
+   },
+   "Tiny_Aya_Base": {
+    "accuracy_arabic": 0.341,
+    "accuracy_roman": 0.3295,
+    "accuracy_translit": 0.322,
+    "recovery": -0.0075,
+    "recovery_ci": [
+     -0.029,
+     0.014
+    ],
+    "remaining_gap": 0.019,
+    "remaining_gap_ci": [
+     0.004,
+     0.034
+    ],
+    "share_of_gap_recovered": null
+   }
+  }
+ },
+ "len": {
+  "variant": "len",
+  "n_items": 2000,
+  "mean_recovery": 0.0305,
+  "mean_recovery_ci": [
+   0.009500000000000001,
+   0.0518
+  ],
+  "mean_remaining_gap": 0.074,
+  "mean_remaining_gap_ci": [
+   0.0635,
+   0.08489999999999999
+  ],
+  "models": {
+   "Gemma_4_E4B": {
+    "accuracy_arabic": 0.6485,
+    "accuracy_roman": 0.384,
+    "accuracy_translit": 0.505,
+    "recovery": 0.121,
+    "recovery_ci": [
+     0.0925,
+     0.15
+    ],
+    "remaining_gap": 0.1435,
+    "remaining_gap_ci": [
+     0.124,
+     0.163
+    ],
+    "share_of_gap_recovered": 0.4574669187145558
+   },
+   "Qwen3-4B": {
+    "accuracy_arabic": 0.4395,
+    "accuracy_roman": 0.3585,
+    "accuracy_translit": 0.379,
+    "recovery": 0.0205,
+    "recovery_ci": [
+     -0.007,
+     0.04901249999999982
+    ],
+    "remaining_gap": 0.0605,
+    "remaining_gap_ci": [
+     0.043487500000000005,
+     0.078
+    ],
+    "share_of_gap_recovered": 0.2530864197530864
+   },
+   "Qwen3.5-2B": {
+    "accuracy_arabic": 0.422,
+    "accuracy_roman": 0.3645,
+    "accuracy_translit": 0.365,
+    "recovery": 0.0005,
+    "recovery_ci": [
+     -0.02801249999999999,
+     0.0285
+    ],
+    "remaining_gap": 0.057,
+    "remaining_gap_ci": [
+     0.0415,
+     0.073
+    ],
+    "share_of_gap_recovered": 0.008695652173913044
+   },
+   "Qwen3.5-4B": {
+    "accuracy_arabic": 0.509,
+    "accuracy_roman": 0.3755,
+    "accuracy_translit": 0.4245,
+    "recovery": 0.049,
+    "recovery_ci": [
+     0.02,
+     0.0775
+    ],
+    "remaining_gap": 0.0845,
+    "remaining_gap_ci": [
+     0.0675,
+     0.102
+    ],
+    "share_of_gap_recovered": 0.36704119850187267
+   },
+   "Tiny_Aya_Base": {
+    "accuracy_arabic": 0.353,
+    "accuracy_roman": 0.367,
+    "accuracy_translit": 0.3285,
+    "recovery": -0.0385,
+    "recovery_ci": [
+     -0.065,
+     -0.011
+    ],
+    "remaining_gap": 0.0245,
+    "remaining_gap_ci": [
+     0.009,
+     0.04
+    ],
+    "share_of_gap_recovered": null
+   }
+  }
+ }
+}
