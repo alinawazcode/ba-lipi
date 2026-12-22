@@ -1,0 +1,95 @@
+{
+ "variant": "pmi",
+ "n_main": 2000,
+ "n_fresh": 300,
+ "baseline_main": {
+  "name": "char_trigrams",
+  "accuracy": 0.444
+ },
+ "baseline_fresh": {
+  "name": "char_trigrams",
+  "accuracy": 0.47
+ },
+ "mean_accuracy_difference": 0.05143333333333333,
+ "mean_accuracy_difference_ci": [
+  0.013300000000000011,
+  0.08983416666666667
+ ],
+ "mean_margin_difference": 0.025433333333333336,
+ "mean_margin_difference_ci": [
+  -0.0391,
+  0.08890083333333333
+ ],
+ "models": {
+  "Gemma_4_E4B": {
+   "accuracy_main": 0.7275,
+   "accuracy_fresh": 0.7833333333333333,
+   "difference": 0.05583333333333329,
+   "difference_ci": [
+    0.0030000000000000027,
+    0.1046708333333333
+   ],
+   "margin_difference": 0.02983333333333338,
+   "margin_difference_ci": [
+    -0.04466666666666663,
+    0.10316666666666663
+   ]
+  },
+  "Qwen3-4B": {
+   "accuracy_main": 0.532,
+   "accuracy_fresh": 0.5666666666666667,
+   "difference": 0.03466666666666662,
+   "difference_ci": [
+    -0.02467083333333339,
+    0.09499999999999997
+   ],
+   "margin_difference": 0.00866666666666667,
+   "margin_difference_ci": [
+    -0.07050000000000001,
+    0.08867083333333328
+   ]
+  },
+  "Qwen3.5-2B": {
+   "accuracy_main": 0.526,
+   "accuracy_fresh": 0.5866666666666667,
+   "difference": 0.06066666666666665,
+   "difference_ci": [
+    0.0008333333333333526,
+    0.1213333333333333
+   ],
+   "margin_difference": 0.034666666666666665,
+   "margin_difference_ci": [
+    -0.04566666666666666,
+    0.11366666666666665
+   ]
+  },
+  "Qwen3.5-4B": {
+   "accuracy_main": 0.62,
+   "accuracy_fresh": 0.7066666666666667,
+   "difference": 0.08666666666666667,
+   "difference_ci": [
+    0.031500000000000083,
+    0.14350416666666657
+   ],
+   "margin_difference": 0.060666666666666674,
+   "margin_difference_ci": [
+    -0.015670833333333353,
+    0.13583333333333333
+   ]
+  },
+  "Tiny_Aya_Base": {
+   "accuracy_main": 0.474,
+   "accuracy_fresh": 0.49333333333333335,
+   "difference": 0.01933333333333337,
+   "difference_ci": [
+    -0.04099999999999998,
+    0.08100000000000007
+   ],
+   "margin_difference": -0.0066666666666666645,
+   "margin_difference_ci": [
+    -0.08150416666666667,
+    0.07
+   ]
+  }
+ }
+}
