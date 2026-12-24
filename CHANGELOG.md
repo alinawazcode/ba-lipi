@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Human reference form and scorer (`balipi human-form`, `balipi human-score`).
+- Hugging Face export (`balipi export-hf`).
+- Version 0.1.0.
 - Fixed study design v1.
 - Item builder, scoring, bootstrap analysis and command line.
 - Full-run results v1 (five models, 2,000 items) and surface-cue baselines.

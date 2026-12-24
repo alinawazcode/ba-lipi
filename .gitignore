@@ -58,3 +58,8 @@ models/
 
 # Archives
 *.zip
+
+# Human reference form and key, until the study is finished
+/human/
+# Hugging Face export
+/hf/
