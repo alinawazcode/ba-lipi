@@ -43,7 +43,7 @@ Each item has `id`, `answer` (index 0 to 3 of the correct ending), and for each 
 
 - The item file has 2,000 unique ids, no overlap with the pilot items and no duplicate endings.
 - One person, a native speaker, answered 30 of the pilot items and got 27 right; the three misses were slips.
-- A second person answered 50 main items blind, 25 shown in each script: 46 correct (92%, 95% interval 81% to 97%), 23 of 25 in Perso-Arabic and 23 of 25 in Roman. The answers and the key are in `results/human_reference/`.
+- A second person, a native Sindhi speaker from the Shikarpur and Larkana area and a member of the project team, answered 50 main items blind, 25 shown in each script: 46 correct (92%, 95% interval 81% to 97%), 23 of 25 in Perso-Arabic and 23 of 25 in Roman. The answers and the key are in `results/human_reference/`.
 - Near-duplicates: among 400 sampled items, 10 had a sentence in the transliterator's training sentences overlapping at least half of their words, 4 at least 70% and none 90%.
 
 ## Licence
