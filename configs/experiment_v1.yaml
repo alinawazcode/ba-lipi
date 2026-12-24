@@ -27,4 +27,4 @@ statistics:
   primary_comparison: "mean accuracy gap (Perso-Arabic minus Roman) across models"
   interval: "paired bootstrap, 10000 resamples, 95%"
   exploratory: ["per-model gaps", "per-length-bucket gaps", "token counts per script"]
-human_reference: {n_items: 50, status: form built, awaiting the second annotator}
+human_reference: {n_items: 50, status: done, see results/human_reference.md}

@@ -89,7 +89,7 @@ Mean gap across the five models: +10.1 points [+8.4, +11.9]. A baseline that onl
 - **Items:** sentences with 10 to 30 words and the same word count in both scripts were cut in the middle. The three wrong endings come from other sentences within 2 words of the same length. 2,000 items were sampled with a fixed seed, excluding the 100 pilot sentences.
 - **Transliterated text (`translit_*`):** each Roman word is converted back by a small fine-tuned model (ByT5-small) plus a lookup of the most frequent native word for each spelling, built from Dakshina sentences that are not items. It converts about 82% of words correctly on held-out sentences. This text is model output, not human writing.
 - **Fresh items:** the same builder on introductions of Sindhi Wikipedia articles whose first revision is dated 2026-07-01 or later, with templated stub articles, sentences with Latin letters and sentences found in Dakshina removed.
-- **Human check:** a native speaker answered 30 pilot items and got 27 right. A blind human reference on 50 items is in progress.
+- **Human check:** a native speaker answered 30 pilot items and got 27 right. A second person answered 50 items blind, 25 per script, and got 92% right in both scripts (46 of 50, 95% interval 81% to 97%).
 
 ## Limits
 

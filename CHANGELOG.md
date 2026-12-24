@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Second human reference (50 items, blind, both scripts) and Hugging Face dataset link in the docs.
+
 - Authors: Ali Nawaz, Muqadas Fareed and Ameer Amanullah Sanjrani, in the citation file, package metadata, README and dataset card.
 
 - Human reference form and scorer (`balipi human-form`, `balipi human-score`).
