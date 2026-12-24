@@ -6,10 +6,12 @@ authors:
   - family-names: "Nawaz"
     given-names: "Ali"
     email: "alinawaz.code@gmail.com"
+    orcid: "https://orcid.org/0009-0006-0924-4476"
   - family-names: "Fareed"
     given-names: "Muqadas"
   - family-names: "Sanjrani"
     given-names: "Ameer Amanullah"
+doi: "10.5281/zenodo.25598334"
 version: "0.1.0"
 date-released: "2026-12-23"
 license: Apache-2.0
