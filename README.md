@@ -1,5 +1,7 @@
 # Ba-Lipi (ٻه لپي)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25598334.svg)](https://doi.org/10.5281/zenodo.25598334)
+
 Ba-Lipi is an open benchmark that measures how well language models understand Sindhi written in Roman letters compared with Perso-Arabic script.
 
 *Ba-Lipi means "two scripts" in Sindhi.*
@@ -92,6 +94,7 @@ If you use Ba-Lipi, please cite it using the metadata in [CITATION.cff](CITATION
   title  = {Ba-Lipi: A Roman Sindhi benchmark for language models},
   author = {Nawaz, Ali and Fareed, Muqadas and Sanjrani, Ameer Amanullah},
   year   = {2026},
+  doi    = {10.5281/zenodo.25598334},
   note   = {Version 0.1.0. https://github.com/alinawazcode/ba-lipi}
 }
 ```

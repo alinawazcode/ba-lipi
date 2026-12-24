@@ -8,6 +8,7 @@ The main dataset consists of 2,000 paired four-choice sentence-completion items 
 
 - **Hugging Face dataset link:** https://huggingface.co/datasets/alinawazmahar/ba-lipi
 - **Version:** v1
+- **DOI (code, data and results archive):** [10.5281/zenodo.25598334](https://doi.org/10.5281/zenodo.25598334)
 
 ## Files
 

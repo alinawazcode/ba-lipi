@@ -110,6 +110,7 @@ CC BY-SA 4.0. Main items derive from the Dakshina dataset (Google Research, CC B
   title  = {Ba-Lipi: A Roman Sindhi benchmark for language models},
   author = {Nawaz, Ali and Fareed, Muqadas and Sanjrani, Ameer Amanullah},
   year   = {2026},
+  doi    = {10.5281/zenodo.25598334},
   note   = {Version 0.1.0. https://github.com/alinawazcode/ba-lipi}
 }
 ```
