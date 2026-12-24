@@ -78,9 +78,22 @@ Please don't. It is an evaluation set, and training on it would make results on 
 - **Code:** Licensed under the Apache License, Version 2.0 (see [LICENSE](LICENSE)).
 - **Data:** Benchmark items derived from the [Dakshina dataset](https://github.com/google-research-datasets/dakshina) (Google Research) and from Sindhi Wikipedia are licensed under **CC BY-SA 4.0** and must credit their sources. See [data/DATA_CARD.md](data/DATA_CARD.md) and [data/README.md](data/README.md) for details.
 
+## Authors
+
+Ali Nawaz (alinawaz.code@gmail.com), Muqadas Fareed and Ameer Amanullah Sanjrani.
+
 ## Citation
 
 If you use Ba-Lipi, please cite it using the metadata in [CITATION.cff](CITATION.cff). (An arXiv paper link is TODO.)
+
+```bibtex
+@misc{nawaz2026balipi,
+  title  = {Ba-Lipi: A Roman Sindhi benchmark for language models},
+  author = {Nawaz, Ali and Fareed, Muqadas and Sanjrani, Ameer Amanullah},
+  year   = {2026},
+  note   = {Version 0.1.0. https://github.com/alinawazcode/ba-lipi}
+}
+```
 
 ## Contributing
 
