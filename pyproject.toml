@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "balipi"
-version = "0.0.1"
+version = "0.1.0"
 description = "Ba-Lipi: A Roman Sindhi benchmark for language models"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -12,6 +12,13 @@ license = "Apache-2.0"
 license-files = ["LICENSE"]
 authors = [
   { name = "Ali Nawaz Maher" },
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "Natural Language :: Sindhi",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
 ]
 keywords = [
   "Sindhi",

@@ -89,6 +89,26 @@ def build_parser():
     g.add_argument("--variant", default="pmi")
     g.add_argument("--n-boot", type=int, default=10000)
 
+    h = sub.add_parser("human-form", help="make the offline form for a human reference")
+    h.add_argument("--items", default="data/items_v1.json")
+    h.add_argument("--n", type=int, default=50)
+    h.add_argument("--seed", type=int, default=7)
+    h.add_argument("--out", default="human")
+
+    r = sub.add_parser("human-score", help="score a returned answer file")
+    r.add_argument("--answers", required=True)
+    r.add_argument("--key", default="human/key.json")
+    r.add_argument("--raw", default="results/raw")
+    r.add_argument("--out", default="results")
+    r.add_argument("--variant", default="pmi")
+
+    x = sub.add_parser("export-hf", help="write the Hugging Face dataset files")
+    x.add_argument("--main", default="data/items_v1_translit.json")
+    x.add_argument("--fresh", default="data/fresh_v1.json")
+    x.add_argument("--sources", default="data/fresh_v1_sources.json")
+    x.add_argument("--out", default="hf")
+    x.add_argument("--repo", default="<your-username>/ba-lipi")
+
     c = sub.add_parser("baselines", help="score simple baselines that never read meaning")
     c.add_argument("--items", default="data/items_v1.json")
     c.add_argument("--out", default="results")
@@ -345,6 +365,46 @@ def cmd_fresh_compare(args):
     return 0
 
 
+def cmd_human_form(args):
+    from .human import pick, render_form
+    from .items import load_items
+
+    form, key = pick(load_items(args.items), args.n, args.seed)
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "form.html").write_text(render_form(form), encoding="utf-8")
+    (out / "key.json").write_text(json.dumps(key, indent=1), encoding="utf-8")
+    shown = {s: sum(k["script"] == s for k in key) for s in ("arabic", "roman")}
+    print(f"Wrote {out / 'form.html'} (send this) and {out / 'key.json'} (keep this); "
+          f"items shown: {shown}")
+    return 0
+
+
+def cmd_human_score(args):
+    from .diagnostics import read_frames
+    from .human import score, score_table
+
+    answers = json.loads(Path(args.answers).read_text(encoding="utf-8"))
+    key = json.loads(Path(args.key).read_text(encoding="utf-8"))
+    frames = read_frames(args.raw)
+    summary = score(answers, key, frames or None, args.variant)
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "human_reference.json").write_text(json.dumps(summary, indent=1), encoding="utf-8")
+    text = score_table(summary)
+    (out / "human_reference.md").write_text(text + "\n", encoding="utf-8")
+    print(text)
+    return 0
+
+
+def cmd_export_hf(args):
+    from .hf import export
+
+    info = export(args.main, args.fresh, args.sources, args.out, args.repo)
+    print(f"Wrote {args.out}/: {info}")
+    return 0
+
+
 def cmd_baselines(args):
     from .baselines import markdown_table, summarize
     from .items import load_items
@@ -363,7 +423,9 @@ def main(argv=None):
     args = build_parser().parse_args(argv)
     handlers = {"build-items": cmd_build_items, "run": cmd_run,
                 "analyze": cmd_analyze, "baselines": cmd_baselines, "diagnose": cmd_diagnose,
-                "fresh-items": cmd_fresh_items, "fresh-compare": cmd_fresh_compare,
+                "human-form": cmd_human_form, "human-score": cmd_human_score,
+                "export-hf": cmd_export_hf, "fresh-items": cmd_fresh_items,
+                "fresh-compare": cmd_fresh_compare,
                 "train-translit": cmd_train_translit,
                 "translit-items": cmd_translit_items, "recovery": cmd_recovery}
     if args.command is None:

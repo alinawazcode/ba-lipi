@@ -5,8 +5,8 @@ type: software
 authors:
   - family-names: "Mahar"
     given-names: "Ali Nawaz"
-version: "0.0.1"
-date-released: "2026-12-10"
+version: "0.1.0"
+date-released: "2026-12-23"
 license: Apache-2.0
 repository-code: "https://github.com/alinawazcode/ba-lipi.git"
 # TODO: Add preferred-citation / arXiv URL here once the paper is posted.
