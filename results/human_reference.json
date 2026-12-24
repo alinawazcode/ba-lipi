@@ -1,0 +1,57 @@
+{
+ "annotator": "anonymous",
+ "variant": "pmi",
+ "scripts": {
+  "all": {
+   "items": 50,
+   "correct": 46,
+   "skipped": 0,
+   "accuracy": 0.92,
+   "ci": [
+    0.8116149745493629,
+    0.9684509967442093
+   ],
+   "models": {
+    "Gemma_4_E4B": 0.6,
+    "Qwen3-4B": 0.5,
+    "Qwen3.5-2B": 0.46,
+    "Qwen3.5-4B": 0.46,
+    "Tiny_Aya_Base": 0.46
+   }
+  },
+  "arabic": {
+   "items": 25,
+   "correct": 23,
+   "skipped": 0,
+   "accuracy": 0.92,
+   "ci": [
+    0.7503348787704218,
+    0.977780066308908
+   ],
+   "models": {
+    "Gemma_4_E4B": 0.6,
+    "Qwen3-4B": 0.52,
+    "Qwen3.5-2B": 0.44,
+    "Qwen3.5-4B": 0.44,
+    "Tiny_Aya_Base": 0.52
+   }
+  },
+  "roman": {
+   "items": 25,
+   "correct": 23,
+   "skipped": 0,
+   "accuracy": 0.92,
+   "ci": [
+    0.7503348787704218,
+    0.977780066308908
+   ],
+   "models": {
+    "Gemma_4_E4B": 0.6,
+    "Qwen3-4B": 0.48,
+    "Qwen3.5-2B": 0.48,
+    "Qwen3.5-4B": 0.48,
+    "Tiny_Aya_Base": 0.4
+   }
+  }
+ }
+}

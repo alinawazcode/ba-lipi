@@ -6,7 +6,7 @@ Ba-Lipi is an open benchmark that measures how well language models understand S
 
 The main dataset consists of 2,000 paired four-choice sentence-completion items in Perso-Arabic Sindhi and human-romanized Sindhi. Two derived files are released with it.
 
-- **Hugging Face dataset link:** TODO (not yet published)
+- **Hugging Face dataset link:** https://huggingface.co/datasets/alinawazmahar/ba-lipi
 - **Version:** v1
 
 ## Files
@@ -42,7 +42,8 @@ Each item has `id`, `answer` (index 0 to 3 of the correct ending), and for each 
 ## Quality checks
 
 - The item file has 2,000 unique ids, no overlap with the pilot items and no duplicate endings.
-- One person, a native speaker, answered 30 of the pilot items and got 27 right; the three misses were slips. This is the only human reference so far. A second person's answers on 50 items are TODO.
+- One person, a native speaker, answered 30 of the pilot items and got 27 right; the three misses were slips.
+- A second person answered 50 main items blind, 25 shown in each script: 46 correct (92%, 95% interval 81% to 97%), 23 of 25 in Perso-Arabic and 23 of 25 in Roman. The answers and the key are in `results/human_reference/`.
 - Near-duplicates: among 400 sampled items, 10 had a sentence in the transliterator's training sentences overlapping at least half of their words, 4 at least 70% and none 90%.
 
 ## Licence
@@ -64,4 +65,4 @@ Evaluating how language models handle Sindhi in two scripts. Please do not train
 
 ## Status
 
-Dataset v1 is built and checked as above. Hugging Face publication and the second human reference are TODO.
+Dataset v1 is built, checked as above, and published on Hugging Face.
