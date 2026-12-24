@@ -97,6 +97,7 @@ def test_export_hf_writes_flat_files_and_card(tmp_path):
     assert "roman_start" not in fresh_row
     card = (tmp_path / "hf" / "README.md").read_text(encoding="utf-8")
     assert card.startswith("---") and 'load_dataset("me/ba-lipi"' in card
+    assert "## Example" in card and '"arabic_start"' in card and "__EXAMPLE__" not in card
     bad = tmp_path / "bad.json"
     bad.write_text(json.dumps([{"id": 1, "answer": 0, "arabic": {"start": "a", "options": []}}]),
                    encoding="utf-8")
