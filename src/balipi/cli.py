@@ -67,6 +67,15 @@ def build_parser():
     d.add_argument("--groups", type=int, default=4)
     d.add_argument("--n-boot", type=int, default=10000)
 
+    e = sub.add_parser("extra", help="exploratory analyses: easy and hard items, paired tests, "
+                                     "regressions")
+    e.add_argument("--items", default="data/items_v1_translit.json")
+    e.add_argument("--raw", default="results/raw")
+    e.add_argument("--translit", default="results/raw_translit")
+    e.add_argument("--out", default="results")
+    e.add_argument("--variant", default="pmi")
+    e.add_argument("--n-boot", type=int, default=10000)
+
     f = sub.add_parser("fresh-items", help="build items from Sindhi Wikipedia articles "
                                            "created after the models were released")
     f.add_argument("--since", default="2026-07-01", help="first revision on or after this date")
@@ -311,6 +320,29 @@ def cmd_diagnose(args):
     return 0
 
 
+def cmd_extra(args):
+    from .diagnostics import read_frames
+    from .extra import analyse, table
+    from .items import load_items
+
+    items = load_items(args.items)
+    if not items or "translit" not in items[0]:
+        print("The item file has no transliterated text; run translit-items first.")
+        return 2
+    main_frames, translit_frames = read_frames(args.raw), read_frames(args.translit)
+    if not main_frames or not translit_frames:
+        print("Missing result files; run the models first.")
+        return 2
+    result = analyse(items, main_frames, translit_frames, args.variant, args.n_boot)
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "extra_analysis.json").write_text(json.dumps(result, indent=1), encoding="utf-8")
+    text = table(result)
+    (out / "extra_analysis.md").write_text(text + "\n", encoding="utf-8")
+    print(text)
+    return 0
+
+
 def cmd_fresh_items(args):
     from .fresh import (
         article_texts,
@@ -422,7 +454,7 @@ def cmd_baselines(args):
 def main(argv=None):
     args = build_parser().parse_args(argv)
     handlers = {"build-items": cmd_build_items, "run": cmd_run,
-                "analyze": cmd_analyze, "baselines": cmd_baselines, "diagnose": cmd_diagnose,
+                "analyze": cmd_analyze, "baselines": cmd_baselines, "diagnose": cmd_diagnose, "extra": cmd_extra,
                 "human-form": cmd_human_form, "human-score": cmd_human_score,
                 "export-hf": cmd_export_hf, "fresh-items": cmd_fresh_items,
                 "fresh-compare": cmd_fresh_compare,
