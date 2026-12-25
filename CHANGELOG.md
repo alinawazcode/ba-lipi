@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Exploratory analyses added after the main results (`balipi extra`): gap on easy and hard items, exact McNemar tests, logistic regressions with item-clustered errors. Results in `results/extra_analysis.md`.
 - Zenodo DOI and ORCID in the citation metadata, README badge and dataset cards.
 
 - Second human reference (50 items, blind, both scripts) and Hugging Face dataset link in the docs.

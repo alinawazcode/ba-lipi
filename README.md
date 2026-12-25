@@ -35,7 +35,7 @@ Five models, 2,000 items, scored by how much more likely each ending makes the s
 - **People do not lose the meaning in Roman.** A second person (a native Sindhi speaker from the Shikarpur and Larkana area and a member of the project team) answered 50 items without seeing the answers, 25 in each script, and got 92% right in both (23 of 25 each; overall 46 of 50, 95% interval 81% to 97%). The best of the five models reaches 50.2% in Roman. The human samples are small, so the intervals are wide.
 - **No sign of memorized text.** On 300 items built from Sindhi Wikipedia articles created after the models were released, Perso-Arabic accuracy was not lower than on the main items (mean +5.1 points [+1.3, +9.0]). The fresh text is easier on surface cues, so this rules out a large memorization effect but not a small one.
 
-Full tables are in `results/` (`summary.md`, `recovery.md`, `dose_response.md`, `vs_baseline.md`, `fresh_check.md`, `human_reference.md`). The dataset is on Hugging Face: https://huggingface.co/datasets/alinawazmahar/ba-lipi. The study design is in [docs/study_design.md](docs/study_design.md) and the transliterator in [docs/translit_v2.md](docs/translit_v2.md).
+Full tables are in `results/` (`summary.md`, `recovery.md`, `dose_response.md`, `vs_baseline.md`, `extra_analysis.md`, `fresh_check.md`, `human_reference.md`). The dataset is on Hugging Face: https://huggingface.co/datasets/alinawazmahar/ba-lipi. The study design is in [docs/study_design.md](docs/study_design.md) and the transliterator in [docs/translit_v2.md](docs/translit_v2.md).
 
 ### Limits to keep in mind
 
@@ -58,6 +58,7 @@ balipi train-translit && balipi translit-items
 balipi run --model "Qwen3-4B" --items data/items_v1_translit.json --scripts translit --out results/raw_translit
 balipi recovery
 balipi diagnose                             # dose-response and baseline comparison
+balipi extra                                # easy and hard items, paired tests, regressions
 ```
 
 The raw per-item predictions for every model are in `results/raw/`, `results/raw_translit/` and `results/raw_fresh/`, so every table can be recomputed without a GPU.
