@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+    <img src="assets/logo.svg" width="420" alt="Ba-Lipi logo">
+  </picture>
+</p>
+
 # Ba-Lipi (ٻه لپي)
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25598334.svg)](https://doi.org/10.5281/zenodo.25598334)
