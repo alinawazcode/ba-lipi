@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Project logo (`assets/logo-mark.svg`, `assets/logo.svg`, `assets/logo-dark.svg`, `assets/social-preview.png`) added to the README.
 - Exploratory analyses added after the main results (`balipi extra`): gap on easy and hard items, exact McNemar tests, logistic regressions with item-clustered errors. Results in `results/extra_analysis.md`.
 - Zenodo DOI and ORCID in the citation metadata, README badge and dataset cards.
 

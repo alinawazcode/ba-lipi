@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img">
+  <title>Ba-Lipi logo mark</title>
+  <desc>Geometric mark showing the Sindhi Perso-Arabic letter ٻ and the Roman letter b joined by a transliteration arc.</desc>
+  <g id="ba-lipi-mark">
+    <!-- Perso-Arabic Sindhi letter ٻ (beeh) -->
+    <path d="M 32 106 L 32 134 C 32 158 50 168 76 168 C 102 168 118 158 118 134 L 118 114"
+          fill="none" stroke="#0072B2" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="75" cy="197" r="10.5" fill="#0072B2"/>
+    <circle cx="75" cy="225" r="10.5" fill="#0072B2"/>
+
+    <!-- Transliteration bridge arc -->
+    <path d="M 76 86 C 92 48 118 44 134 62"
+          fill="none" stroke="#009E73" stroke-width="14" stroke-linecap="round"/>
+    <path d="M 118 65 L 137 66 L 133 47"
+          fill="none" stroke="#009E73" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Roman letter b -->
+    <path d="M 156 56 L 156 168"
+          fill="none" stroke="#D55E00" stroke-width="18" stroke-linecap="round"/>
+    <path d="M 156 122 C 156 100 178 94 196 94 C 216 94 230 110 230 131 C 230 152 216 168 196 168 C 178 168 156 162 156 140"
+          fill="none" stroke="#D55E00" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
