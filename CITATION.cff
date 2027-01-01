@@ -16,5 +16,19 @@ version: "0.1.0"
 date-released: "2026-12-23"
 license: Apache-2.0
 repository-code: "https://github.com/alinawazcode/ba-lipi.git"
-# TODO: Add preferred-citation / arXiv URL here once the paper is posted.
+preferred-citation:
+  type: article
+  title: "Ba-Lipi: How Much Do Language Models Lose When Sindhi Is Written in Roman Letters?"
+  authors:
+    - family-names: "Nawaz"
+      given-names: "Ali"
+      orcid: "https://orcid.org/0009-0006-0924-4476"
+    - family-names: "Fareed"
+      given-names: "Muqadas"
+    - family-names: "Sanjrani"
+      given-names: "Ameer Amanullah"
+  journal: "arXiv preprint arXiv:2612.42031"
+  year: 2026
+  doi: "10.48550/arXiv.2612.42031"
+  url: "https://arxiv.org/abs/2612.42031"
 

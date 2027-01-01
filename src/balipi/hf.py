@@ -105,8 +105,20 @@ CC BY-SA 4.0. Main items derive from the Dakshina dataset (Google Research, CC B
 
 ## Citation
 
+Paper: [arXiv:2612.42031](https://arxiv.org/abs/2612.42031) (preprint, not peer reviewed).
+
 ```bibtex
-@misc{mahar2026balipi,
+@article{nawaz2026balipi_paper,
+  title         = {Ba-Lipi: How Much Do Language Models Lose When Sindhi Is Written in Roman Letters?},
+  author        = {Nawaz, Ali and Fareed, Muqadas and Sanjrani, Ameer Amanullah},
+  year          = {2026},
+  eprint        = {2612.42031},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  doi           = {10.48550/arXiv.2612.42031}
+}
+
+@misc{nawaz2026balipi,
   title  = {Ba-Lipi: A Roman Sindhi benchmark for language models},
   author = {Nawaz, Ali and Fareed, Muqadas and Sanjrani, Ameer Amanullah},
   year   = {2026},

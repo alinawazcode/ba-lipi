@@ -8,6 +8,7 @@
 # Ba-Lipi (ٻه لپي)
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25598334.svg)](https://doi.org/10.5281/zenodo.25598334)
+[![arXiv](https://img.shields.io/badge/arXiv-2612.42031-b31b1b.svg)](https://arxiv.org/abs/2612.42031)
 
 Ba-Lipi is an open benchmark that measures how well language models understand Sindhi written in Roman letters compared with Perso-Arabic script.
 
@@ -95,9 +96,21 @@ Ali Nawaz (alinawaz.code@gmail.com), Muqadas Fareed and Ameer Amanullah Sanjrani
 
 ## Citation
 
-If you use Ba-Lipi, please cite it using the metadata in [CITATION.cff](CITATION.cff). (An arXiv paper link is TODO.)
+**Paper:** [arXiv:2612.42031](https://arxiv.org/abs/2612.42031) (also on [Preprints.org](https://www.preprints.org/manuscript/202612.3056), [DOI 10.20944/preprints202612.3056.v1](https://doi.org/10.20944/preprints202612.3056.v1)). The paper is a preprint and has not been peer reviewed.
+
+If you use Ba-Lipi, please cite the paper. The software and data archive has its own DOI; both are in [CITATION.cff](CITATION.cff).
 
 ```bibtex
+@article{nawaz2026balipi_paper,
+  title         = {Ba-Lipi: How Much Do Language Models Lose When Sindhi Is Written in Roman Letters?},
+  author        = {Nawaz, Ali and Fareed, Muqadas and Sanjrani, Ameer Amanullah},
+  year          = {2026},
+  eprint        = {2612.42031},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  doi           = {10.48550/arXiv.2612.42031}
+}
+
 @misc{nawaz2026balipi,
   title  = {Ba-Lipi: A Roman Sindhi benchmark for language models},
   author = {Nawaz, Ali and Fareed, Muqadas and Sanjrani, Ameer Amanullah},
